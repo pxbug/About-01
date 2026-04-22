@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片 - CloZhi</title>
+    <meta name="description" content="CloZhi的摄影作品展示。通过创意的无限滑动画廊，展示精选的摄影作品集。">
+    <meta name="keywords" content="CloZhi, 摄影作品, 图片展示, 创意画廊">
+    <meta name="author" content="CloZhi">
+    <meta property="og:title" content="图片 - CloZhi">
+    <meta property="og:description" content="CloZhi的摄影作品展示。通过创意的无限滑动画廊，展示精选的摄影作品集。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pxxox.com/photos">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="manifest" href="icons/site.webmanifest">
+    <link rel="shortcut icon" href="icons/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="css/page-transition.css">
+    <link rel="stylesheet" type="text/css" href="css/click-effects.css">
+    <script src="js/gsap.js"></script>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+
+      img {
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
+        -khtml-user-drag: none;
+        -moz-user-drag: none;
+        -o-user-drag: none;
+      }
+
+      div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        user-select: none;
+      }
+
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: 100vh;
+        background-color: #171717;
+        overflow: hidden;
+        -webkit-user-drag: none;
+        -khtml-user-drag: none;
+        -moz-user-drag: none;
+        -o-user-drag: none;
+      }
+
+      /* Logo样式 */
+      .logo {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        padding: 6px;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 50%;
+      }
+
+      .logo:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+      }
+
+      .photos-wrapper {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .photos {
+        position: absolute;
+        flex-direction: column;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .photos_line {
+        font-size: 1px;
+        height: 342em;
+        margin-bottom: 48em;
+        flex-shrink: 0;
+      }
+
+      .photos_line_photo {
+        font-size: 1px;
+        width: 234em;
+        height: 100%;
+        margin-right: 36em;
+        border-radius: 15em;
+        background-color: #17f700;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .photos_line_photo img {
+        height: 100%;
+        transition: 0.3s ease;
+      }
+
+      .photos_line_photo:hover img {
+        transform: scale(1.2);
+      }
+
+      @media screen and (max-aspect-ratio: 1.5/1) {
+        .photos_line,
+        .photos_line_photo {
+          font-size: 2px;
+        }
+      }
+
+      @media screen and (max-aspect-ratio: 0.8/1) {
+        .photos_line,
+        .photos_line_photo {
+          font-size: 2.8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading-transition">
+        <svg viewbox='0 0 50 50'>
+            <circle r='25' cx='25' cy='25'></circle>
+        </svg>
+        <p>LOADING</p>
+    </div>
+
+    <a href="index.html" class="logo"><img src="icons/favicon.ico" alt="CloZhi Logo"></a>
+
+    <div class="photos-wrapper">
+      <div class="photos">
+        <div class="photos_line">
+          <div class="photos_line_photo">
+            <img src="images/gz1.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz2.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz3.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz4.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz5.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz6.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz7.png"/>
+          </div>
+        </div>
+        <div class="photos_line">
+          <div class="photos_line_photo">
+            <img src="images/gz8.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz9.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz10.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_1.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_2.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_3.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_4.webp"/>
+          </div>
+        </div>
+        <div class="photos_line">
+          <div class="photos_line_photo">
+            <img src="images/photo_5.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_6.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz1.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz2.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz3.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz4.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz5.png"/>
+          </div>
+        </div>
+        <div class="photos_line">
+          <div class="photos_line_photo">
+            <img src="images/gz6.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz7.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz8.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz9.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/gz10.png"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_1.webp"/>
+          </div>
+          <div class="photos_line_photo">
+            <img src="images/photo_2.webp"/>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/page-transition.js"></script>
+    <script src="js/click-effects.js"></script>
+    <script>
+    // 禁止右键菜单
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    // 禁止键盘快捷键
+    document.addEventListener('keydown', function(e) {
+      // 禁止 Ctrl + C, Ctrl + V, Ctrl + S, Ctrl + P, F12
+      if (
+        (e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 83 || e.keyCode === 80)) ||
+        e.keyCode === 123
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    const photobox = {
+        container: document.querySelector(".photos"),
+        img_data: [],
+        container_width: 0,
+        container_height: 0,
+        photo_width: 0,
+        photo_height: 0,
+        if_movable: false,
+        mouse_x: 0,
+        mouse_y: 0,
+        standard_width: 1440,
+        scale_nums: 1,
+        init() {
+            this.resize();
+            window.addEventListener("resize", () => {
+                this.resize();
+            });
+            this.container.addEventListener("mousedown", () => {
+                this.if_movable = true;
+                this.mouse_x = event.clientX;
+                this.mouse_y = event.clientY;
+            });
+            this.container.addEventListener("mouseup", () => {
+                this.if_movable = false;
+            });
+            this.container.addEventListener("mouseleave", () => {
+                this.if_movable = false;
+            });
+            this.container.addEventListener("mousemove", () => {
+                this.move(event.clientX, event.clientY);
+            });
+        },
+        resize() {
+            let imgs = [...document.querySelectorAll(".photos_line_photo")];
+            this.container_width = this.container.offsetWidth;
+            this.container_height = this.container.offsetHeight;
+            this.photo_width = imgs[0].offsetWidth;
+            this.photo_height = imgs[0].offsetHeight;
+            this.scale_nums = document.body.offsetWidth / this.standard_width;
+            this.container.style.transform = `scale(${this.scale_nums})`;
+            gsap.to(imgs, {
+                transform: `translate(0,0)`,
+                duration: 0,
+                ease: 'power4.out'
+            });
+            this.img_data = [];
+            imgs.forEach(img => {
+                this.img_data.push({
+                    node: img,
+                    x: img.offsetLeft,
+                    y: img.offsetTop,
+                    mov_x: 0,
+                    mov_y: 0,
+                    ani: 0
+                });
+            });
+        },
+        move(x, y) {
+            if (!this.if_movable) return 0;
+            let distance_x = (x - this.mouse_x) / this.scale_nums;
+            let distance_y = (y - this.mouse_y) / this.scale_nums;
+            this.img_data.forEach((img) => {
+                let duration = 1;
+                img.mov_x += distance_x;
+                if (img.x + img.mov_x > this.container_width) {
+                    img.mov_x -= this.container_width;
+                    duration = 0;
+                }
+                if (img.x + img.mov_x < -this.photo_width) {
+                    img.mov_x += this.container_width;
+                    duration = 0;
+                }
+                img.mov_y += distance_y;
+                if (img.y + img.mov_y > this.container_height) {
+                    img.mov_y -= this.container_height;
+                    duration = 0;
+                }
+                if (img.y + img.mov_y < -this.photo_height) {
+                    img.mov_y += this.container_height;
+                    duration = 0;
+                }
+                if (img.ani) img.ani.kill();
+                img.ani = gsap.to(img.node, {
+                    transform: `translate(${img.mov_x}px,${img.mov_y}px)`,
+                    duration: duration,
+                    ease: 'power4.out'
+                });
+            });
+            this.mouse_x = x;
+            this.mouse_y = y;
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        photobox.init();
+    });
+    </script>
+  </body>
+</html> 

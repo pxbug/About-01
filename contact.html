@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=0.75, maximum-scale=0.75, user-scalable=no">
+    <meta charset="UTF-8">
+    <title>联系我 - CloZhi</title>
+    <meta name="description" content="联系CloZhi - 全栈开发工程师。通过Telegram、WeChat或QQ与我取得联系，探讨技术合作机会。">
+    <meta name="keywords" content="CloZhi, 联系方式, 技术合作, 全栈开发">
+    <meta name="author" content="CloZhi">
+    <meta property="og:title" content="联系我 - CloZhi">
+    <meta property="og:description" content="联系CloZhi - 全栈开发工程师。通过Telegram、WeChat或QQ与我取得联系。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pxxox.com/contact">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
+    <link rel="manifest" href="icons/site.webmanifest">
+    <link rel="shortcut icon" href="icons/favicon.ico"> 
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/page-transition.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #header {
+        background: rgba(51, 51, 51, 0.8);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      #header .logo,
+      #header ul li a {
+        color: #fff;
+      }
+
+      #header ul li a:hover,
+      #header ul li a.active {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .contact-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .title-section {
+        background: #333;
+        padding: 160px 0 80px;
+        text-align: center;
+        border-bottom-left-radius: 100px;
+        border-bottom-right-radius: 100px;
+      }
+
+      .contact-title {
+        color: #fff;
+        margin: 0;
+      }
+
+      .phone-icon {
+        filter: brightness(0) invert(1);
+      }
+
+      .content-section {
+        background: #fff;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        margin-top: 0px;
+      }
+
+      .contact-section {
+        flex: 1;
+        padding: 60px 0;
+      }
+
+      .qr-container {
+        margin-top: 0;
+      }
+
+      .qr-title {
+        color: #333;
+      }
+
+      .qr-text {
+        color: #666;
+      }
+
+      .site-footer {
+        background: #fff;
+        border-top: 1px solid #eee;
+        margin-top: auto;
+      }
+
+      .copyright, .icp-info {
+        color: #333;
+      }
+
+      .copyright a, .icp-info a {
+        color: #333;
+      }
+
+      .copyright a:hover, .icp-info a:hover {
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading-transition">
+        <svg viewbox='0 0 50 50'>
+            <circle r='25' cx='25' cy='25'></circle>
+        </svg>
+        <p>LOADING</p>
+    </div>
+
+    <header id="header">
+      <a href="index.html" class="logo">CloZhi</a>
+      <ul class="navigation">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="photos.html">图片</a></li>
+        <li><a href="contact.html" class="active">联系</a></li>
+      </ul>
+    </header>
+
+    <div class="contact-wrapper">
+      <div class="title-section">
+        <h2 class="contact-title">CONT<span class="letter-with-icon">A<img src="images/dh.svg" class="phone-icon" alt="Phone Icon"></span>CT ME</h2>
+      </div>
+      
+      <div class="content-section">
+        <div class="contact-section">
+          <div class="qr-container">
+            <div class="qr-item">
+              <img src="images/tg.png" alt="Telegram QR Code">
+              <p class="qr-title">Telegram</p>
+              <p class="qr-text">@iTroll888</p>
+            </div>
+            <div class="qr-item">
+              <img src="images/wx.png" alt="WeChat QR Code">
+              <p class="qr-title">WeChat</p>
+              <p class="qr-text">AIBUG8</p>
+            </div>
+            <div class="qr-item">
+              <img src="images/qq.png" alt="QQ QR Code">
+              <p class="qr-title">QQ</p>
+              <p class="qr-text">2172679131</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-content">
+            <div class="copyright">
+              <i class="far fa-copyright"></i>
+              <a href="https://clozhi.com" target="_blank">2025 CloZhi. All Rights Reserved.</a>
+            </div>
+            <div class="icp-info">
+              <img src="images/beian.png" class="beian-icon" alt="备案图标">
+              <a href="https://beian.miit.gov.cn/" target="_blank">黔ICP备2025044035号-1</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="js/page-transition.js"></script>
+  </body>
+</html> 
